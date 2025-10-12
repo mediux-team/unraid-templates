@@ -42,13 +42,20 @@
         Type="Path" Display="always" Required="true" Mask="false" />
 
     <Config Name="Web UI Port" Target="3000" Default="3000" Mode="tcp"
-        Description="TThis is port for the WEB UI/Frontend of the app" Type="Port" Display="always"
+        Description="This is port for the WEB UI/Frontend of the app" Type="Port" Display="always"
         Required="true"
         Mask="false">3000</Config>
 
-    <Config Name="API Port" Target="8888" Default="8888" Mode="tcp"
-        Description="This is the API/Backend port for the app" Type="Port" Display="always"
-        Required="false"
-        Mask="false">8888</Config>
+    <Config Name="PUID" Target="PUID" Default="99" Mode="rw"
+        Description="User ID for running the container (for file permissions)" Type="Variable"
+        Display="always" Required="false" Mask="false">99</Config>
+
+    <Config Name="PGID" Target="PGID" Default="100" Mode="rw"
+        Description="Group ID for running the container (for file permissions)" Type="Variable"
+        Display="always" Required="false" Mask="false">100</Config>
+
+    <Config Name="UMASK" Target="UMASK" Default="022" Mode="rw"
+        Description="Umask for file creation (default 022)" Type="Variable" Display="always"
+        Required="false" Mask="false">022</Config>
 
 </Container>
