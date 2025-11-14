@@ -38,7 +38,7 @@
         /mnt/user/appdata/aura/</Config>
 
     <Config Name="Media Path" Target="/data/media" Default="" Mode="rw"
-        Description="Path to the media directory, This should match the Media Server you are using (Plex, Emby or Jellyfin)"
+        Description="Path to the media directory. Both the host and container paths must match the Plex/Emby/Jellyfin path exactly. Read the configuration guide for more information."
         Type="Path" Display="always" Required="true" Mask="false" />
 
     <Config Name="Web UI Port" Target="3000" Default="3000" Mode="tcp"
