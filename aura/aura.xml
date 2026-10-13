@@ -21,24 +21,24 @@
         use Mediux images for your media server content. It provides a simple and intuitive web
         interface to browse and select image sets for your library. While there are many tools
         available for this purpose, AURA stands out by offering a visual web interface to preview
-        images before selection.</Overview>
+        images before selection. Works with Plex, Emby, Jellyfin and Silo, and can apply images to
+        several media servers at once. Everything is set up in the web interface on first start.</Overview>
     <Category>MediaServer:Other Status:Beta</Category>
     <WebUI>http://[IP]:[PORT:3000]</WebUI>
-    <TemplateURL />
     <Icon>https://raw.githubusercontent.com/mediux-team/aura/master/frontend/public/aura_logo.png</Icon>
     <ExtraSearchTerms>mediux aura poster media server image retrieval automation plex emby jellyfin
-        kometa meta manager</ExtraSearchTerms>
+        silo kometa meta manager</ExtraSearchTerms>
     <TemplateURL>https://raw.githubusercontent.com/mediux-team/unraid-templates/main/aura/aura.xml</TemplateURL>
     <Maintainer>
         <Webpage>https://github.com/mediux-team</Webpage>
     </Maintainer>
 
     <Config Name="Config" Target="/config" Default="/mnt/user/appdata/aura/" Mode="rw"
-        Description="Config Directory" Type="Path" Display="always" Required="true" Mask="false">
+        Description="Config Directory. Holds the AURA database (your settings and saved sets) and the logs. Must be on a local disk or pool, not a network share." Type="Path" Display="always" Required="true" Mask="false">
         /mnt/user/appdata/aura/</Config>
 
     <Config Name="Media Path" Target="/data/media" Default="" Mode="rw"
-        Description="Path to the media directory. Both the host and container paths must match the Plex/Emby/Jellyfin path exactly. Read the configuration guide for more information."
+        Description="Path to the media directory. Both the host and container paths must match the Plex/Emby/Jellyfin/Silo path exactly. Read the configuration guide for more information."
         Type="Path" Display="always" Required="true" Mask="false" />
 
     <Config Name="Web UI Port" Target="3000" Default="3000" Mode="tcp"
@@ -57,5 +57,17 @@
     <Config Name="UMASK" Target="UMASK" Default="022" Mode="rw"
         Description="Umask for file creation (default 022)" Type="Variable" Display="always"
         Required="false" Mask="false">022</Config>
+
+    <Config Name="Disable Authentication" Target="AURA_DISABLE_AUTH" Default="false" Mode=""
+        Description="Set to true only if you are locked out of AURA, for example after a forgotten password or a broken OIDC setup. Log in, fix the Authentication settings, then set this back to false. While it is true, anyone who can reach AURA can use it."
+        Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+
+    <Config Name="Import config.yaml" Target="AURA_IMPORT_CONFIG" Default="false" Mode=""
+        Description="Set to true to import a config.yaml placed in the Config Directory on the next start, replacing the current settings. Set it back to false afterwards."
+        Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+
+    <Config Name="Database Path" Target="DATABASE_PATH" Default="" Mode=""
+        Description="Optional. Path of the database file. A relative path is inside the Config Directory. Leave empty to use AURA.db in the Config Directory."
+        Type="Variable" Display="advanced" Required="false" Mask="false" />
 
 </Container>
