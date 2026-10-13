@@ -15,6 +15,7 @@
     <Network>bridge</Network>
     <Shell>sh</Shell>
     <Privileged>false</Privileged>
+    <ExtraParams>--user 99:100</ExtraParams>
     <Support>https://github.com/mediux-team/AURA/issues</Support>
     <Project>https://github.com/mediux-team/AURA</Project>
     <Overview>AURA stands for Automated Utility for Retrieval of Assets. It is a tool designed to
@@ -45,14 +46,6 @@
         Description="This is port for the WEB UI/Frontend of the app" Type="Port" Display="always"
         Required="true"
         Mask="false">3000</Config>
-
-    <Config Name="PUID" Target="PUID" Default="99" Mode="rw"
-        Description="User ID for running the container (for file permissions)" Type="Variable"
-        Display="always" Required="false" Mask="false">99</Config>
-
-    <Config Name="PGID" Target="PGID" Default="100" Mode="rw"
-        Description="Group ID for running the container (for file permissions)" Type="Variable"
-        Display="always" Required="false" Mask="false">100</Config>
 
     <Config Name="UMASK" Target="UMASK" Default="022" Mode="rw"
         Description="Umask for file creation (default 022)" Type="Variable" Display="always"
