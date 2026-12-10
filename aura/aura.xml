@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container version="2">
-    <Name>AURA</Name>
+    <Name>aura</Name>
     <Repository>ghcr.io/mediux-team/aura</Repository>
     <Registry>ghcr.io/mediux-team/aura</Registry>
     <Branch>
@@ -16,12 +16,12 @@
     <Shell>sh</Shell>
     <Privileged>false</Privileged>
     <ExtraParams>--user 99:100</ExtraParams>
-    <Support>https://github.com/mediux-team/AURA/issues</Support>
-    <Project>https://github.com/mediux-team/AURA</Project>
-    <Overview>AURA stands for Automated Utility for Retrieval of Assets. It is a tool designed to
+    <Support>https://github.com/mediux-team/aura/issues</Support>
+    <Project>https://github.com/mediux-team/aura</Project>
+    <Overview>aura stands for Automated Utility for Retrieval of Assets. It is a tool designed to
         use Mediux images for your media server content. It provides a simple and intuitive web
         interface to browse and select image sets for your library. While there are many tools
-        available for this purpose, AURA stands out by offering a visual web interface to preview
+        available for this purpose, aura stands out by offering a visual web interface to preview
         images before selection. Works with Plex, Emby, Jellyfin and Silo, and can apply images to
         several media servers at once. Everything is set up in the web interface on first start.</Overview>
     <Category>MediaServer:Other Status:Beta</Category>
@@ -35,7 +35,7 @@
     </Maintainer>
 
     <Config Name="Config" Target="/config" Default="/mnt/user/appdata/aura/" Mode="rw"
-        Description="Config Directory. Holds the AURA database (your settings and saved sets) and the logs. Must be on a local disk or pool, not a network share." Type="Path" Display="always" Required="true" Mask="false">
+        Description="Config Directory. Holds the aura database (your settings and saved sets) and the logs. Must be on a local disk or pool, not a network share." Type="Path" Display="always" Required="true" Mask="false">
         /mnt/user/appdata/aura/</Config>
 
     <Config Name="Media Path" Target="/data/media" Default="" Mode="rw"
@@ -43,7 +43,7 @@
         Type="Path" Display="always" Required="true" Mask="false" />
 
     <Config Name="Web UI Port" Target="3000" Default="3000" Mode="tcp"
-        Description="This is port for the WEB UI/Frontend of the app" Type="Port" Display="always"
+        Description="Port for the web interface and the API. The Sonarr webhook and other apps connect to aura on this port too." Type="Port" Display="always"
         Required="true"
         Mask="false">3000</Config>
 
@@ -52,7 +52,7 @@
         Required="false" Mask="false">022</Config>
 
     <Config Name="Disable Authentication" Target="AURA_DISABLE_AUTH" Default="false" Mode=""
-        Description="Set to true only if you are locked out of AURA, for example after a forgotten password or a broken OIDC setup. Log in, fix the Authentication settings, then set this back to false. While it is true, anyone who can reach AURA can use it."
+        Description="Set to true only if you are locked out of aura, for example after a forgotten password or a broken OIDC setup. Log in, fix the Authentication settings, then set this back to false. While it is true, anyone who can reach aura can use it."
         Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
 
     <Config Name="Import config.yaml" Target="AURA_IMPORT_CONFIG" Default="false" Mode=""
