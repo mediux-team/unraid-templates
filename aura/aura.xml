@@ -34,9 +34,9 @@
         <Webpage>https://github.com/mediux-team</Webpage>
     </Maintainer>
 
-    <Config Name="Config" Target="/config" Default="/mnt/user/appdata/aura/" Mode="rw"
+    <Config Name="Config" Target="/config" Default="/mnt/cache/appdata/aura/" Mode="rw"
         Description="Config Directory. Holds the aura database (your settings and saved sets) and the logs. Must be on a local disk or pool, not a network share." Type="Path" Display="always" Required="true" Mask="false">
-        /mnt/user/appdata/aura/</Config>
+        /mnt/cache/appdata/aura/</Config>
 
     <Config Name="Media Path" Target="/data/media" Default="" Mode="rw"
         Description="Path to the media directory. Both the host and container paths must match the Plex/Emby/Jellyfin/Silo path exactly. Read the configuration guide for more information."
